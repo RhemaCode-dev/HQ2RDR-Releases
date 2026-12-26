@@ -20,22 +20,22 @@
     }
   },
   "stable": {
-    "version": "2.11.0",
+    "version": "2.12.0",
     "url": "https://github.com/RhemaCode-dev/HQ2RDR-Releases/releases",
-    "notes": "RDR v2.11.0: stable release for Windows and Linux.",
+    "notes": "RDR v2.12.0: stable release for Windows and Linux.",
     "channel": "stable",
     "assets": {
       "windows_installer": {
-        "name": "HQ2RDR_Setup_v2.11.0.exe",
-        "url": "https://github.com/RhemaCode-dev/HQ2RDR-Releases/releases/download/v2.11.0/HQ2RDR_Setup_v2.11.0.exe",
-        "sha256": "80c8e99e6a603d8503988e6c635450f436ff91fc1184b9a95162885bb111de90",
-        "size_bytes": 62628233
+        "name": "HQ2RDR_Setup_v2.12.0.exe",
+        "url": "https://github.com/RhemaCode-dev/HQ2RDR-Releases/releases/download/v2.12.0/HQ2RDR_Setup_v2.12.0.exe",
+        "sha256": "266b7d13ab2bcc6136e9dab32b03491b79d86c2d152a5e811acd2c3a167efa0f",
+        "size_bytes": 62832312
       },
       "linux_zip": {
-        "name": "HQ2RDR_Linux_x64_v2.11.0.zip",
-        "url": "https://github.com/RhemaCode-dev/HQ2RDR-Releases/releases/download/v2.11.0/HQ2RDR_Linux_x64_v2.11.0.zip",
-        "sha256": "c44887147a24aa84b141b19b7551673291dc33f3b0e5d8f15ac5eb3fcadd489f",
-        "size_bytes": 58020211
+        "name": "HQ2RDR_Linux_x64_v2.12.0.zip",
+        "url": "https://github.com/RhemaCode-dev/HQ2RDR-Releases/releases/download/v2.12.0/HQ2RDR_Linux_x64_v2.12.0.zip",
+        "sha256": "e418ef14c757ee072190692c91d9e054ad2a318f2cacf4b323f642e2500b2318",
+        "size_bytes": 58951620
       }
     }
   }

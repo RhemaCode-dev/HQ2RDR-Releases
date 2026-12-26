@@ -2,7 +2,7 @@
 
 <img src="assets/rdr-logo.png" alt="RDR - Radio Digital Resources" width="240" />
 
-**Current stable version:** `2.11.0`
+**Current stable version:** `2.12.0`
 
 Existing installer filenames and data locations remain compatible with previous versions.
 
@@ -17,10 +17,10 @@ Developed by **RhemaCode**.
 
 Download the latest builds from the [Releases page](https://github.com/RhemaCode-dev/HQ2RDR-Releases/releases).
 
-Stable `2.11.0` is published for Windows and Linux:
+Stable `2.12.0` is published for Windows and Linux:
 
-- [Windows Installer](https://github.com/RhemaCode-dev/HQ2RDR-Releases/releases/download/v2.11.0/HQ2RDR_Setup_v2.11.0.exe)
-- [Linux x64 Portable ZIP](https://github.com/RhemaCode-dev/HQ2RDR-Releases/releases/download/v2.11.0/HQ2RDR_Linux_x64_v2.11.0.zip)
+- [Windows Installer](https://github.com/RhemaCode-dev/HQ2RDR-Releases/releases/download/v2.12.0/HQ2RDR_Setup_v2.12.0.exe)
+- [Linux x64 Portable ZIP](https://github.com/RhemaCode-dev/HQ2RDR-Releases/releases/download/v2.12.0/HQ2RDR_Linux_x64_v2.12.0.zip)
 
 The app also includes a channel-aware updater. Use `Settings` to choose the stable or beta update channel.
 
@@ -58,6 +58,17 @@ Current screenshots are maintained on the [official RDR product page](https://rh
 - **Weather and propagation:** UTC clock, weather from grid, HamQSL propagation, SFI, K-index, and status-bar indicators.
 - **Cloud sync:** optional paid multi-device sync with license activation and retry handling.
 - **Bilingual UI:** English and Spanish interface plus bundled user guides.
+
+## What's New In 2.12.0
+
+- **Remote antenna switch:** an ESP32 drives the station's AT-16 antenna switch through the station bridge. Station Control has a row of antenna buttons with `Ground all`, nothing switches while the radio transmits, and each VFO and band brings back its antenna. Every antenna is grounded when the power supply goes off, and when the bridge starts with it off, and the bridge reaches the switch over USB if its Wi-Fi fails.
+- **DX Cluster and Activations:** about four times as many spots in view in one compact list, and a Bands view with one column per band. Cluster spots show the right country and whether it is a new DXCC or a new band, and Activations refreshes by itself while it is on screen.
+- **Band Map with the FT-710 scope:** the radio's waterfall and spectrum trace behind the Band Map's spots, with Follow scope, span buttons and click-to-tune.
+- **Workspace:** an application menu bar (File, View, Radio, Window), every screen a tab that closes and comes back from View, Settings in its own window, layouts in the Window menu with each window's position and monitor, floating windows that work, and five screens on a new install.
+- **Remote audio:** an RX buffer that grows after a Wi-Fi stall and shows its cuts, RX audio sent evenly every 20 ms, faster PTT and TX audio, a microphone pre-roll for the radio's own PTT, the Audio TX/RX panel, and the VST3 chain on Linux.
+- **FT8 and VFOs:** Decode tunes the radio to the band's FT8 frequency and puts its mode back afterwards, FT8 TX keeps in step with the period, and both FT-710 VFOs work over rigctld, also from RDR Mobile.
+- **QSL and contests:** eQSL upload and confirmations, one QSL column for QRZ, LoTW and Club Log, and the ARRL 10-Meter Contest with its estimated score.
+- **Spectrum:** an averaged trace that shows weak signals, and a waterfall that moves smoothly on macOS.
 
 ## What's New In 2.11.0
 
@@ -186,6 +197,18 @@ Current screenshots are maintained on the [official RDR product page](https://rh
 - Updated this release repository documentation with screenshots and feature summaries.
 
 ## Stable Changelog
+
+### 2.12.0, 2026-12-26
+
+- Added remote control of the station's antenna switch: ESP32 firmware, the station bridge, and antenna buttons in Station Control.
+- Added a Bands view and a compact list to DX Cluster and Activations; Activations now refreshes by itself.
+- Added automatic grounding of the station's antennas when its power supply is off, and a USB fallback for the antenna switch.
+- Added the FT-710 waterfall and spectrum trace to the Band Map, and both FT-710 VFOs over rigctld.
+- Added the application menu bar, Settings in its own window, working floating windows and window positions per monitor; every screen is now a tab.
+- Added eQSL, the ARRL 10-Meter Contest with its estimated score, the Audio TX/RX panel, the averaged spectrum trace and VST3 plug-ins on Linux.
+- Improved remote audio: an RX buffer that rides out Wi-Fi stalls, evenly paced RX packets, faster PTT and TX audio, and a pre-roll for the radio's own PTT.
+- Fixed cluster spots without a country or with the wrong one, and what counts as a new DXCC or a new band.
+- Fixed RDR Mobile audio after the bridge rebuild, mode changes on the FT-710's VFO-B, FT8 TX timing, and the waterfall's pace on macOS.
 
 ### 2.11.0, 2026-12-05
 
@@ -325,11 +348,15 @@ Current screenshots are maintained on the [official RDR product page](https://rh
 
 ### Windows
 
-Download and run `HQ2RDR_Setup_v2.11.0.exe`. The installer upgrades an existing HQ2RDR installation while preserving its application identity and `%APPDATA%\HQ2RDR` user data.
+Download and run `HQ2RDR_Setup_v2.12.0.exe`. The installer upgrades an existing HQ2RDR installation while preserving its application identity and `%APPDATA%\HQ2RDR` user data.
 
 ### Linux
 
-Download `HQ2RDR_Linux_x64_v2.11.0.zip`, extract it, make the `HQ2RDR` binary executable if needed, and run it. The package is self-contained for Linux x64; embedded web views may still require distribution-provided GTK/WebKit components.
+Download `HQ2RDR_Linux_x64_v2.12.0.zip`, extract it, make the `HQ2RDR` binary executable if needed, and run it. The package is self-contained for Linux x64; embedded web views may still require distribution-provided GTK/WebKit components.
+
+### Remote station
+
+RDR desktop and RDR Mobile can operate a Yaesu FT-710 at a remote station over Tailscale. The station runs on a Debian 12 or 13 computer next to the radio, and its guided installer is published on its own as **RDR Station** on the [Releases page](https://github.com/RhemaCode-dev/HQ2RDR-Releases/releases) (`rdr-station-<version>.tar.gz`, with its `.sha256`). Unpack it on the station and run `sudo ./install.sh`; running a newer package's installer the same way updates the station and keeps its token and settings. The `README.md` inside covers installing, updating, and the optional power supply plug and antenna switch.
 
 ### Supported desktop platforms
 
